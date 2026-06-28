@@ -67,7 +67,7 @@ def build_dataset() -> tuple[
 
     large_idents: dict[str, tuple[int, int]] = {}
     for a in airports:
-        if a.get("type") != "large_airport":
+        if a.get("type") != "large_airport" and a.get("ident") != "KUAO":
             continue
         ident = (a.get("ident") or "").strip()
         if len(ident) != 4:
@@ -197,8 +197,8 @@ def main() -> int:
 
     OUT_H.parent.mkdir(parents=True, exist_ok=True)
     OUT_CPP.parent.mkdir(parents=True, exist_ok=True)
-    OUT_H.write_text(header, encoding="utf-8")
-    OUT_CPP.write_text(cpp, encoding="utf-8")
+    OUT_H.write_text(header, encoding="utf-8", newline='\n')
+    OUT_CPP.write_text(cpp, encoding="utf-8", newline='\n')
     print(
         f"wrote {OUT_H.name} + {OUT_CPP.name} "
         f"({len(segments)} segments, {len(airport_rows)} airports)"
