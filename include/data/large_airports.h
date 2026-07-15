@@ -21,8 +21,8 @@ struct Runway {
   uint16_t length_m;
 };
 
-constexpr size_t kAirportCount = 1163;
-constexpr size_t kRunwayCount = 1708;
+constexpr size_t kAirportCount = 1165;
+constexpr size_t kRunwayCount = 1710;
 
 extern const Airport kAirports[];
 extern const Runway kRunways[];
