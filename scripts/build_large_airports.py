@@ -67,7 +67,7 @@ def build_dataset() -> tuple[
 
     large_idents: dict[str, tuple[int, int]] = {}
     for a in airports:
-        if a.get("type") != "large_airport" and a.get("ident") != "KUAO":
+        if a.get("type") != "large_airport" and a.get("ident") != "KUAO" and a.get("ident") != "K7S9":
             continue
         ident = (a.get("ident") or "").strip()
         if len(ident) != 4:
